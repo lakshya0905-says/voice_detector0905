@@ -150,6 +150,54 @@ def cosine_similarity(a, b):
         np.linalg.norm(a) *
         np.linalg.norm(b)
     )
+# =========================================
+# ACCURACY TEST
+# =========================================
+
+correct = 0
+total = len(real_features) + len(fake_features)
+
+# Test REAL files
+for feature in real_features:
+
+    real_score = cosine_similarity(
+        feature,
+        real_average
+    )
+
+    fake_score = cosine_similarity(
+        feature,
+        fake_average
+    )
+
+    if real_score > fake_score:
+        correct += 1
+
+# Test FAKE files
+for feature in fake_features:
+
+    real_score = cosine_similarity(
+        feature,
+        real_average
+    )
+
+    fake_score = cosine_similarity(
+        feature,
+        fake_average
+    )
+
+    if fake_score > real_score:
+        correct += 1
+
+accuracy = (correct / total) * 100
+
+print("\n========================")
+print("MODEL EVALUATION")
+print("========================")
+print("Total Samples:", total)
+print("Correct Predictions:", correct)
+print("Accuracy: {:.2f}%".format(accuracy))
+print("========================\n")
 
 # =========================================
 # TEST LOOP
